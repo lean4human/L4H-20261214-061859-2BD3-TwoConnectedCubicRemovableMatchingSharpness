@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "holds for every",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n ≥ 4, Even n →\n    ∃ G : SimpleGraph (Fin n), graphCubic G ∧ graphKConnected G 2 ∧\n      (∃ f ∈ G.edgeSet, removableMaximum G 2 f ((n + 4) / 3)) ∧\n      (n % 6 = 2 → ∀ f ∈ G.edgeSet, removableMaximum G 2 f ((n + 4) / 3))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-099f57877bf6150a20e380a8baac3770c87608d4",
+  "reading": {
+    "en": {
+      "contribution": "This result supplies the precise graph-theoretic assertion stated in proposition 2.2.",
+      "credit": "Hojin Chu and Shinya Fujita, Removable matchings in cubic graphs, arXiv version one, December 2026.",
+      "motivation": "This result supplies the precise graph-theoretic assertion stated in proposition 2.2.",
+      "statement": "For every even $n\\ge 4$, some two-vertex-connected cubic graph has a specified edge for which the largest avoiding two-removable matching has size $\\lceil(n+2)/3\\rceil$. When $n\\equiv 2\\pmod{6}$, the same graph attains equality for every edge.",
+      "title": "Sharp matching sizes preserving two-vertex connectivity"
+    },
+    "zh": {
+      "contribution": "该条核对原文给出的图论结论及其量词。",
+      "credit": "Hojin Chu 与 Shinya Fujita，《三正则图中的可移除匹配》，二〇二六年十二月首版 arXiv 预印本。",
+      "motivation": "该条核对原文给出的图论结论及其量词。",
+      "statement": "对每个偶数 $n\\ge 4$，存在一个 $n$ 阶二点连通三正则图及一条边，使避开该边的最大二可移除匹配大小恰为 $\\lceil(n+2)/3\\rceil$。如果 $n\\equiv 2\\pmod{6}$，同一个图对每条边都达到等号。",
+      "title": "保持二点连通的可移除匹配锐界"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-061859-2BD3-TwoConnectedCubicRemovableMatchingSharpness",
+  "review_scope": {
+    "boundary_cases": "Check the exact order threshold and integer rounding in the statement where applicable. A cubic graph with four vertices is the complete graph.",
+    "correspondence": {
+      "conclusion": "For every even $n\\ge 4$, some two-vertex-connected cubic graph has a specified edge for which the largest avoiding two-removable matching has size $\\lceil(n+2)/3\\rceil$. When $n\\equiv 2\\pmod{6}$, the same graph attains equality for every edge.",
+      "correspondence": "This result supplies the precise graph-theoretic assertion stated in proposition 2.2.",
+      "definitions": "The selected target file gives the finite graph definitions.",
+      "hypotheses": "Graphs, connectivity and matchings have the scope stated in this result. The order is the number of vertices. The vertex and edge versions of connectivity use their respective deletion rules.",
+      "reviewer": "site-review-hf76ac5YJUS1tWK8oLkFJOOQQd2x2tk_RJQwqKA6nFY",
+      "scope": "Page 3, Proposition 2.2",
+      "source_statement": "holds for every"
+    },
+    "dependencies": "Mathlib finite sets, graphs and walks. Multigraph targets label individual edges.",
+    "domains": "Finite vertex sets. Multigraph edge identities and weight domains are explicit where used.",
+    "nonvacuity": "Complete and bipartite cubic graphs supply simple finite controls. Larger-order universal claims quantify every graph above the threshold.",
+    "preparer": "site-publication-099f57877bf6150a20e380a8baac3770c87608d4",
+    "reviewer": "site-review-hf76ac5YJUS1tWK8oLkFJOOQQd2x2tk_RJQwqKA6nFY",
+    "source_sha256": "aae9c40b8d6b9ae77d9284163832c5ec482a6d8901f59c89edeb7202899cda5d",
+    "target_digest": "faf3cba093243978a2aff78cf8c74d31dd63f242970adbbfcd60f88b61c0fb02"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hojin Chu",
+      "Shinya Fujita"
+    ],
+    "locator": "Page 3, Proposition 2.2",
+    "path": "README.md",
+    "prior_credit": "Hojin Chu and Shinya Fujita, Removable matchings in cubic graphs, arXiv version one, December 2026.",
+    "revision": "099f57877bf6150a20e380a8baac3770c87608d4",
+    "sha256": "aae9c40b8d6b9ae77d9284163832c5ec482a6d8901f59c89edeb7202899cda5d"
+  },
+  "source_digest": "aae9c40b8d6b9ae77d9284163832c5ec482a6d8901f59c89edeb7202899cda5d",
+  "sources": {
+    "README.md": {
+      "sha256": "aae9c40b8d6b9ae77d9284163832c5ec482a6d8901f59c89edeb7202899cda5d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\n\ndef graphCubic {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∀ v : Fin n, (G.neighborSet v).ncard = 3\n\ndef graphKConnected {n : ℕ} (G : SimpleGraph (Fin n)) (k : ℕ) : Prop :=\n  k < n ∧ ∀ S : Finset (Fin n), S.card < k →\n    (G.induce ((S : Set (Fin n))ᶜ)).Connected\n\ndef graphMatching {n : ℕ} (G : SimpleGraph (Fin n))\n    (M : Finset (Sym2 (Fin n))) : Prop :=\n  (M : Set (Sym2 (Fin n))) ⊆ G.edgeSet ∧\n    ∀ e ∈ M, ∀ f ∈ M, ∀ v : Fin n, v ∈ e → v ∈ f → e = f\n\ndef graphRemovable {n : ℕ} (G : SimpleGraph (Fin n)) (k : ℕ)\n    (M : Finset (Sym2 (Fin n))) : Prop :=\n  graphMatching G M ∧ graphKConnected (G.deleteEdges (M : Set (Sym2 (Fin n)))) k\n\ndef removableMaximum {n : ℕ} (G : SimpleGraph (Fin n)) (k : ℕ)\n    (f : Sym2 (Fin n)) (bound : ℕ) : Prop :=\n  IsGreatest {m | ∃ M : Finset (Sym2 (Fin n)), graphRemovable G k M ∧ f ∉ M ∧ m = M.card}\n    bound\n\ndef wishpool_target_prop : Prop :=\n  ∀ n ≥ 4, Even n →\n    ∃ G : SimpleGraph (Fin n), graphCubic G ∧ graphKConnected G 2 ∧\n      (∃ f ∈ G.edgeSet, removableMaximum G 2 f ((n + 4) / 3)) ∧\n      (n % 6 = 2 → ∀ f ∈ G.edgeSet, removableMaximum G 2 f ((n + 4) / 3))\n",
+    "state": "preparing",
+    "target_digest": "faf3cba093243978a2aff78cf8c74d31dd63f242970adbbfcd60f88b61c0fb02"
+  },
+  "target_id": "proposition"
+}
