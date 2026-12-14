@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The cube has order eight, the first order in the special residue. Its matching bound is four.",
+      "clause": "source-claim",
+      "conclusion": "The existential and the residue-dependent universal parts both attain the ceiling and bound all avoiding matchings.",
+      "definitions": "The set in IsGreatest uses two-removable matchings avoiding the edge, with edge deletion tested on the full vertex set.",
+      "dependencies": "Uses finite natural size maximization and the vertex deletion definition of two-vertex connectivity.",
+      "hypotheses": "The witness graph is simple, cubic and two-vertex-connected, and the order lower bound is four.",
+      "nonvacuity": "The paper gives the complete graph, complete bipartite graph and cube as the first three witnesses.",
+      "quantifiers": "For each even order there is one graph with a sharp edge, and in residue two modulo six every edge of that same graph is sharp.",
+      "scope_and_credit": "This is Proposition 2.2 of Chu and Fujita. Sun supplies earlier examples for infinitely many orders in the specified residue.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4e00e56507ad3eb2d0c7b6a94e60bf159c0f6c34ee74a9e30aaf4984435bad93",
+  "repository": "lean4human/L4H-20261214-061859-2BD3-TwoConnectedCubicRemovableMatchingSharpness",
+  "reviewer_operation": "site-review-hf76ac5YJUS1tWK8oLkFJOOQQd2x2tk_RJQwqKA6nFY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "For each even order there is one graph with a sharp edge, and in residue two modulo six every edge of that same graph is sharp. The set in IsGreatest uses two-removable matchings avoiding the edge, with edge deletion tested on the full vertex set. The witness graph is simple, cubic and two-vertex-connected, and the order lower bound is four. The existential and the residue-dependent universal parts both attain the ceiling and bound all avoiding matchings. The cube has order eight, the first order in the special residue. Its matching bound is four. The paper gives the complete graph, complete bipartite graph and cube as the first three witnesses.",
+  "source_digest": "aae9c40b8d6b9ae77d9284163832c5ec482a6d8901f59c89edeb7202899cda5d",
+  "target_id": "proposition"
+}
